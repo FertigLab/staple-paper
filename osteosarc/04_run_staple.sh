@@ -1,0 +1,11 @@
+nextflow run break-through-cancer/staple -r dev \
+   -profile igs \
+   --input samplesheet.csv \
+   --outdir /local/projects-t3/fertig_staple/osteosarc/staple/outs \
+   --xenium \
+   --deconvolve.n_top_genes 99999 \
+   --ref_scrna /local/projects-t3/fertig_staple/osteosarc/staple/072925_IPISRC044_T1_T2_T3_sobj_merged_processed_tcr_bcr_mutMap_tcMap_annot_final.h5ad \
+   --ref_scrna_type_col coarse_final_annot \
+   -w /usr/local/scratch/${USER}/work \
+   --slurm_account ejfertig-lab \
+   -resume
