@@ -57,3 +57,7 @@ samplesheet = samplesheet.merge(selected_metadata, on=['brain'], how='left')
 
 # save to root for running STAPLE
 samplesheet.to_csv("samplesheet.csv", index=False)
+
+# drop sex as covariate to avoid including it in xsample analysis v2
+samplesheet = samplesheet.drop(columns=['sex'])
+samplesheet.to_csv("samplesheetv2.csv", index=False)

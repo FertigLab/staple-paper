@@ -11,13 +11,14 @@
 module load apptainer
 module load nextflow
 
-nextflow run break-through-cancer/staple -r 9aab9a15eb455393dc597bc8b36001ffeeeae6ab \
+nextflow run break-through-cancer/staple -r v2.6.4 \
    -profile igs \
-   --input NACd/samplesheet.csv \
-   --outdir outs-subclass-v2.6 \
+   --input samplesheetv2.csv \
+   --outdir outs-subclass-v2.6.4-nosex-nomito \
    --ref_scrna_type_col Subclass \
    --deconvolve.n_top_genes 99999 \
    --analyze.xsample \
    -w /usr/local/scratch/${USER}/work \
-   --ref_scrna /local/projects-t3/fertig_staple/staple-paper/data/Human_HMBA_basalganglia_AIT_pre-print_NAC.h5ad \
+   --ref_scrna /local/projects-t3/fertig_staple/staple-paper/NAC/data/Human_HMBA_basalganglia_AIT_pre-print_NAC.h5ad \
+   --drop_genes_prefix MT- \
    --slurm_account ejfertig-lab
